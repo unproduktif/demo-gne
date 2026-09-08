@@ -1,66 +1,98 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Demo GNE
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based company profile and product catalog website built for **PT Gerbang NTB Emas (GNE)**, a regional government-owned company (BUMD) in West Nusa Tenggara, Indonesia, engaged in precast concrete manufacturing and construction services. The site presents company information, news/publications, and a sector-based product catalog to public visitors, alongside an authenticated admin dashboard for managing that content.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Public site**
+- Home page with latest published news/information and a sector-and-product showcase (`Guest\HomeController`)
+- About page ("Tentang Kami") describing the company profile
+- Product catalog with per-sector listings and a detail view by slug (`Guest\ProductController`)
+- News/information listing and detail pages (`Guest\InformationController`)
+- Publications/reports listing (`Guest\ReportController`)
+- Career listing and career detail pages
+- Contact page
+- A production monitoring demo page showing live-style stock levels for raw materials (cement, sand, gravel, etc.) with a "critical stock" indicator (`routes/web.php`)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Admin dashboard** (behind Laravel authentication via Breeze)
+- Dashboard overview
+- Sector management (CRUD)
+- Product management (CRUD), including per-product types, prices, and images
+- Price standards management
+- Company information/news management (CRUD)
+- Publications/reports management (create, edit, delete)
+- User profile management (via Laravel Breeze's profile screens)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tech Stack
 
-## Learning Laravel
+- PHP 8.2+ / Laravel 12
+- Laravel Breeze (authentication scaffolding)
+- Blade templates
+- Tailwind CSS 3, Alpine.js, Vite (asset bundling)
+- SQLite as the default local database (`DB_CONNECTION=sqlite` in `.env.example`); Eloquent ORM with database migrations
+- Configured for deployment on Vercel via `vercel.json` and `api/lambda.php` (the `vercel-php` runtime)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Getting Started
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Prerequisites
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.2 or later with Composer
+- Node.js and npm (for building front-end assets with Vite)
 
-## Laravel Sponsors
+### Installation
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+1. Clone the repository and install dependencies:
+   ```bash
+   git clone https://github.com/unproduktif/demo-gne.git
+   cd demo-gne
+   composer install
+   npm install
+   ```
+2. Copy the environment file and generate an application key:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+3. The default configuration uses SQLite. Create the database file (if it doesn't already exist):
+   ```bash
+   touch database/database.sqlite
+   ```
+   (To use MySQL/another database instead, update the `DB_*` variables in `.env`.)
+4. Run the database migrations:
+   ```bash
+   php artisan migrate
+   ```
+5. Build front-end assets:
+   ```bash
+   npm run build
+   ```
 
-### Premium Partners
+## Usage
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+Start the local development server:
 
-## Contributing
+```bash
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+For active front-end development, you can instead run the combined dev script (serves PHP, queue listener, log tailer, and Vite together):
 
-## Code of Conduct
+```bash
+composer run dev
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Then visit `http://localhost:8000` to browse the public site, or register/log in and go to `/dashboard` to access the admin area.
 
-## Security Vulnerabilities
+## Project Structure
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```
+app/Http/Controllers/
+├── Guest/                # Public-facing controllers (home, products, info, reports)
+├── ProductController.php, SectorController.php, ...   # Admin CRUD controllers
+resources/views/
+├── user/                 # Public-facing pages and layout
+├── admin/                # Admin dashboard views
+├── auth/                 # Breeze authentication views
+database/migrations/      # Schema for sectors, products, prices, images, reports, etc.
+routes/web.php            # All public and admin routes
+```
